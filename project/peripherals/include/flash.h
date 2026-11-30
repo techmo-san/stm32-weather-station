@@ -1,0 +1,21 @@
+/*
+ * @file flash.h
+ *
+ * Section 3.4 Reference Manual
+ * In order to correctly read data from flash memory, the number of wait states must be correctly programmed inside
+ * FLASH_ACR register according to the the HCLK (Hardware Clock) speed and supply voltage of the device.
+ */
+
+#ifndef FLASH_H
+#define FLASH_H
+
+#include "error.h"
+
+/**
+ * @brief Configure the flash wait states based on HCLK speed
+ *
+ * @return error_e type code
+ */
+error_e flash_wait_states_cfg(void);
+
+#endif // !FLASH_H
