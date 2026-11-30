@@ -62,13 +62,13 @@ extern uint32_t SystemCoreClock;
 #define configTICK_RATE_HZ ((TickType_t)1000)
 
 /**
- * @brief 
- * This is about the task priorities
+ * @brief
+ * Define the number of FreeRTOS task priorities
  *
  * @note
  * The priorities below are for Cortex-M Hardware interrupts using NVIC.
  */
-#define configMAX_PRIORITIES (7)
+#define configMAX_PRIORITIES (8)
 
 // The value is specified in words and not bytes
 #define configMINIMAL_STACK_SIZE ((unsigned short)130)
@@ -90,8 +90,8 @@ extern uint32_t SystemCoreClock;
 
 /**
  * @brief Tells kernel to store each task's highest valid address of task's stack
- * 
- * @note 
+ *
+ * @note
  * For easier debugging and checking stack usage and knowing how much space is remaining
  * This is used in middleware/FreeRTOS/Source/tasks.c
  */
@@ -148,7 +148,7 @@ function. */
 routine that makes calls to interrupt safe FreeRTOS API functions.  DO NOT CALL
 INTERRUPT SAFE FREERTOS API FUNCTIONS FROM ANY INTERRUPT THAT HAS A HIGHER
 PRIORITY THAN THIS! (higher priorities are lower numeric values) */
-#define configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY 5 // What this means is that any ISR call from FreeRTOS should have a priority >= 5
+#define configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY 5 // This means that any ISR call from FreeRTOS should have a priority >= 5
 
 /* Interrupt priorities used by the kernel port layer itself.  These are generic
 to all Cortex-M ports, and do not rely on any particular library functions. */
