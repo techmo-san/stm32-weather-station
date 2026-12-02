@@ -9,6 +9,9 @@
 
 #include "error.h"
 
-error_e rcc_cfg(void);
+#define RCC_HSE_MHZ (8U)
+#define MAX_VCO_OUTPUT_FREQ (432U)
+
+error_e rcc_init(void);
 
 #endif // !RCC_H
