@@ -16,6 +16,6 @@
  *
  * @return error_e type code
  */
-error_e flash_wait_states_cfg(void);
+error_e flash_wait_states_init(void);
 
 #endif // !FLASH_H

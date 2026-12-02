@@ -7,9 +7,10 @@
  */
 
 #include "flash.h"
+#include "error.h"
 #include "mcu.h"
 
-error_e flash_wait_states_cfg(void) {
+static void flash_wait_states_cfg(void) {
   FLASH->ACR &= ~(15U << FLASH_ACR_LATENCY_Pos);
   FLASH->ACR |= (5U << FLASH_ACR_LATENCY_Pos); // 5 wait states for CPU frequency of 180 MHz
 
@@ -21,6 +22,32 @@ error_e flash_wait_states_cfg(void) {
 
   FLASH->ACR &= ~(1U << FLASH_ACR_ICEN_Pos); // Instruction cache enable
   FLASH->ACR |= (1U << FLASH_ACR_ICEN_Pos);
+}
 
+static error_e flash_wait_states_check(void) {
+  if (((FLASH->ACR & FLASH_ACR_LATENCY) >> FLASH_ACR_LATENCY_Pos) != 5) {
+    return ERR_FAIL;
+  }
+
+  if (((FLASH->ACR & FLASH_ACR_PRFTEN) >> FLASH_ACR_PRFTEN_Pos) != 1) {
+    return ERR_FAIL;
+  }
+
+  if (((FLASH->ACR & FLASH_ACR_DCEN) >> FLASH_ACR_DCEN_Pos) != 1) {
+    return ERR_FAIL;
+  }
+
+  if (((FLASH->ACR & FLASH_ACR_ICEN) >> FLASH_ACR_ICEN_Pos) != 1) {
+    return ERR_FAIL;
+  }
+
+  return ERR_OK;
+}
+
+error_e flash_wait_states_init(void) {
+  flash_wait_states_cfg();
+  if (flash_wait_states_check() != ERR_FAIL) {
+    return ERR_FAIL;
+  }
   return ERR_OK;
 }
