@@ -84,11 +84,12 @@ static error_e rcc_check_clock_speeds(void) {
   uint32_t pllm = (RCC->PLLCFGR & RCC_PLLCFGR_PLLM) >> RCC_PLLCFGR_PLLM_Pos;
   uint32_t plln = (RCC->PLLCFGR & RCC_PLLCFGR_PLLN) >> RCC_PLLCFGR_PLLN_Pos;
   uint32_t pllp = (((RCC->PLLCFGR & RCC_PLLCFGR_PLLP) >> RCC_PLLCFGR_PLLP_Pos) + 1U) * 2U;
-  uint32_t apb1_reg = (RCC->CFGR & RCC_CFGR_PPRE1) >> RCC_CFGR_PPRE1_Pos;
+  uint32_t apb1_reg = (RCC->CFGR & RCC_CFGR_PPRE1) >> RCC_CFGR_PPRE1_Pos; // Get the register values
   uint32_t apb2_reg = (RCC->CFGR & RCC_CFGR_PPRE2) >> RCC_CFGR_PPRE2_Pos;
   uint32_t apb1_prescaler = 1U;
   uint32_t apb2_prescaler = 1U;
 
+  // Check prescaler value based on the saved register value
   switch (apb1_reg) {
   case 0U:
     apb1_prescaler = 1U;
@@ -107,6 +108,7 @@ static error_e rcc_check_clock_speeds(void) {
     break;
   }
 
+  // Check prescaler value based on the saved register value
   switch (apb2_reg) {
   case 0U:
     apb2_prescaler = 1U;
