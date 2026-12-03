@@ -65,7 +65,7 @@ build: $(BUILD_DIR)/$(TARGET).out
 .PHONY: flash
 flash: $(BUILD_DIR)/$(TARGET).out
 	@mkdir -p $(LOG_DIR)
-	@echo "###################### Logs #######################"
+	@echo "\n###################### Logs #######################"
 	@echo "Saving OpenOCD logs at: $(LOG_DIR)/openocd.log"
 	@echo "###################################################\n"
 	$(OPENOCD) -f stm32_weather_station.cfg -c "program $(BUILD_DIR)/$(TARGET).out verify reset exit" -l $(LOG_DIR)/openocd.log
