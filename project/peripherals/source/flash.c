@@ -26,19 +26,19 @@ static void flash_wait_states_cfg(void) {
 
 static error_e flash_wait_states_check(void) {
   if (((FLASH->ACR & FLASH_ACR_LATENCY) >> FLASH_ACR_LATENCY_Pos) != 5) {
-    return ERR_FAIL;
+    return ERR_FAIL_FLASH;
   }
 
   if (((FLASH->ACR & FLASH_ACR_PRFTEN) >> FLASH_ACR_PRFTEN_Pos) != 1) {
-    return ERR_FAIL;
+    return ERR_FAIL_FLASH;
   }
 
   if (((FLASH->ACR & FLASH_ACR_DCEN) >> FLASH_ACR_DCEN_Pos) != 1) {
-    return ERR_FAIL;
+    return ERR_FAIL_FLASH;
   }
 
   if (((FLASH->ACR & FLASH_ACR_ICEN) >> FLASH_ACR_ICEN_Pos) != 1) {
-    return ERR_FAIL;
+    return ERR_FAIL_FLASH;
   }
 
   return ERR_OK;
@@ -46,8 +46,9 @@ static error_e flash_wait_states_check(void) {
 
 error_e flash_wait_states_init(void) {
   flash_wait_states_cfg();
-  if (flash_wait_states_check() != ERR_FAIL) {
-    return ERR_FAIL;
+  error_e ret = flash_wait_states_check();
+  if (ret != ERR_OK) {
+    return ERR_FAIL_FLASH;
   }
   return ERR_OK;
 }
