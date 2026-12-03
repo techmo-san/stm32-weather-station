@@ -133,15 +133,15 @@ static error_e rcc_check_clock_speeds(void) {
   uint32_t apb2_freq = pllp_freq / apb2_prescaler;
 
   if (pllp_freq != 180) {
-    return ERR_FAIL;
+    return ERR_FAIL_RCC;
   }
 
   if (apb1_freq != 45) {
-    return ERR_FAIL;
+    return ERR_FAIL_RCC;
   }
 
   if (apb2_freq != 90) {
-    return ERR_FAIL;
+    return ERR_FAIL_RCC;
   }
 
   return ERR_OK;
@@ -149,8 +149,9 @@ static error_e rcc_check_clock_speeds(void) {
 
 error_e rcc_init(void) {
   rcc_CR_cfg();
-  if (rcc_check_clock_speeds() != ERR_OK) {
-    return ERR_FAIL;
+  error_e ret = rcc_check_clock_speeds();
+  if (ret != ERR_OK) {
+    return ret;
   }
 
   return ERR_OK;
