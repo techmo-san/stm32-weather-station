@@ -12,7 +12,7 @@ LINKER_DIR := linker
 LOG_DIR := logs
 PERI_DIR := peripherals
 STARTUP_DIR := startup
-# TASKS_DIR := app_tasks
+TASKS_DIR := tasks
 
 # Define filenames
 GDB_INIT := .gdbinit
@@ -29,14 +29,14 @@ FREERTOS_SOURCES := $(wildcard $(FREERTOS_DIR)/Source/*.c \
 PERI_SOURCES := $(wildcard $(PERI_DIR)/source/*.c)
 
 # Add filepath for TASKS_DIR
-# TASKS_SOURCES := $(wildcard $(TASKS_DIR)/source/*.c)
+TASKS_SOURCES := $(wildcard $(TASKS_DIR)/source/*.c)
 
 # Add filepath for INTERRUPTS_DIR
 # INTERRUPTS_SOURCES := $(wildcard $(INTERRUPTS_DIR)/source/*.c)
 
 # Add them together as the files have the same '.c' extension
 SOURCES := $(wildcard $(CORE_DIR)/source/*.c)
-SOURCES += $(FREERTOS_SOURCES) $(PERI_SOURCES)
+SOURCES += $(FREERTOS_SOURCES) $(PERI_SOURCES) $(TASKS_SOURCES)
 # SOURCES += $(FREERTOS_SOURCES) $(PERI_SOURCES) $(TASKS_SOURCES) $(INTERRUPTS_SOURCES)
 
 # Add include files
@@ -47,4 +47,5 @@ INCLUDES := -I./$(CMSIS_DIR) \
 						-I./$(CORE_DIR)/source \
 						-I./$(FREERTOS_DIR)/Source/portable/GCC/ARM_CM4F \
 						-I./$(FREERTOS_DIR)/Source/include \
-						-I./$(PERI_DIR)/include
+						-I./$(PERI_DIR)/include \
+						-I./$(TASKS_DIR)/include
