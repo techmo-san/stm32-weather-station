@@ -1,7 +1,10 @@
 /*
  * @file gpio.h
  *
- * Section 7 Configure GPIO pins
+ * Section 7 Configure GPIO pins for user LED and alternate functions
+ *
+ * @author techmo-san
+ * @date 7th December, 2026
  */
 
 #ifndef GPIO_H
@@ -113,12 +116,37 @@ typedef struct {
   port_alt_fn pin_alt_fn;
 } gpio_pin_s;
 
-// Used inside 'led.c' for toggling, on & off
+// Used inside 'gpio.c' & 'led.c' for toggling, on & off
 extern gpio_pin_s USER_LED;
 
+/**
+ * @brief Entry point for GPIO configuration
+ *
+ * Enable the GPIO clock and configure the pins.
+ *
+ * @param None
+ */
 error_e gpio_init(void);
+
+/**
+ * @brief Set the GPIO pin to HIGH
+ *
+ * @param pin Pin struct object defined in the 'gpio.h' header file
+ */
 void gpio_pin_set(gpio_pin_s *pin);
+
+/**
+ * @brief Set the GPIO pin to LOW or RESET pin
+ *
+ * @param pin Pin struct object defined in the 'gpio.h' header file
+ */
 void gpio_pin_reset(gpio_pin_s *pin);
+
+/**
+ * @brief Read GPIO pin state
+ *
+ * @param pin Pin struct object defined in the 'gpio.h' header file
+ */
 pin_state_e gpio_pin_read_state(gpio_pin_s *pin);
 
 #endif // !GPIO_H

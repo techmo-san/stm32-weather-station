@@ -2,6 +2,9 @@
  * @file gpio.c
  *
  * Section 7 Configure GPIO pins
+ *
+ * @author techmo-san
+ * @date 7th December, 2026
  */
 
 #include "gpio.h"
@@ -17,6 +20,12 @@ gpio_pin_s USER_LED = {
     .pin_alt_fn = AF_NONE,
 };
 
+/**
+ * @brief Configure the GPIO pins based on the pin object struct
+ *
+ * @param pin Pointer to the gpio_pin_s struct object
+ * @return None
+ */
 static void gpio_cfg_pin(gpio_pin_s *pin) {
   // Setup pin mode
   pin->port->MODER &= ~(3U << (2U * pin->pin_num));
@@ -47,6 +56,12 @@ static void gpio_cfg_pin(gpio_pin_s *pin) {
   }
 }
 
+/**
+ * @brief Check configuration on the GPIO pins
+ *
+ * @param pin Pointer to the gpio_pin_s struct object
+ * @return error_e Flag state
+ */
 static error_e gpio_pin_cfg_check(gpio_pin_s *pin) {
   uint16_t mode = (pin->port->MODER >> (2U * pin->pin_num)) & 3U;
   uint16_t output_type = (pin->port->OTYPER >> pin->pin_num) & 1U;

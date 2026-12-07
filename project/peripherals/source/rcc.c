@@ -7,6 +7,12 @@
 #include "rcc.h"
 #include "mcu.h"
 
+/**
+ * @brief Configure the clock register for PLL clock source
+ *
+ * @param None
+ * @return None
+ */
 static void rcc_PLLCFGR_cfg(void) {
   uint16_t PLLM = 8U;
   uint16_t PLLN = 360U;
@@ -33,6 +39,12 @@ static void rcc_PLLCFGR_cfg(void) {
   RCC->PLLCFGR |= (1U << RCC_PLLCFGR_PLLSRC_Pos);  // Set HSE as clock source
 }
 
+/**
+ * @brief Configure the clock register RCC_CFGR
+ *
+ * @param None
+ * @return None
+ */
 static void rcc_CFGR_cfg(void) {
   // Not dividing the system clock, using 180 MHz
   RCC->CFGR &= ~(15U << RCC_CFGR_HPRE_Pos); // Resetting register field by value 0000
@@ -46,6 +58,12 @@ static void rcc_CFGR_cfg(void) {
   RCC->CFGR |= (4U << RCC_CFGR_PPRE2_Pos);  // Setting the APB1 prescaler to 2 -> 90 MHz
 }
 
+/**
+ * @brief Configure the clock register RCC_CR
+ *
+ * @param None
+ * @return None
+ */
 static void rcc_CR_cfg(void) {
   // Enable the HSE clock
   RCC->CR &= ~(1U << RCC_CR_HSEON_Pos);
@@ -80,6 +98,12 @@ static void rcc_CR_cfg(void) {
     ;
 }
 
+/**
+ * @brief Check the clock speeds for bus peripherals and system clock based on configured params
+ *
+ * @param None
+ * @return error_e Error flag
+ */
 static error_e rcc_check_clock_speeds(void) {
   uint32_t pllm = (RCC->PLLCFGR & RCC_PLLCFGR_PLLM) >> RCC_PLLCFGR_PLLM_Pos;
   uint32_t plln = (RCC->PLLCFGR & RCC_PLLCFGR_PLLN) >> RCC_PLLCFGR_PLLN_Pos;

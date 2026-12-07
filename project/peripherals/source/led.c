@@ -1,3 +1,12 @@
+/**
+ * @file led.h
+ *
+ * @brief User LED control using GPIO wrapper functions
+ *
+ * @author techmo-san
+ * @date 7th December, 2026
+ */
+
 #include "led.h"
 #include "gpio.h"
 

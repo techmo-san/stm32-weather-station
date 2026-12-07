@@ -1,7 +1,7 @@
 /*
  * @file error.h
  *
- * Error codes for logic failure during peripheral initialisation
+ * Error codes for logic failure during Nucleo hardware initialisation
  */
 
 #ifndef ERROR_H
@@ -9,9 +9,9 @@
 
 typedef enum {
   ERR_OK = 0,
-  ERR_FAIL_RCC,
-  ERR_FAIL_FLASH,
-  ERR_FAIL_GPIO,
+  ERR_FAIL_RCC,   // Reset and Clock Control
+  ERR_FAIL_FLASH, // Flash wait latency configuration
+  ERR_FAIL_GPIO,  // GPIO peripheral configuration
 } error_e;
 
 #endif // !ERROR_H
