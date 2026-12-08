@@ -1,11 +1,16 @@
 /**
+ * @file gpio.h
+ *
  * Application entry point
- * Pure CMSIS + FreeRTOS
+ *
+ * @author techmo-san
+ * @date 7th December, 2026
  */
 #include <stdint.h>
 
 #include "FreeRTOSConfig.h"
 #include "FreeRTOSTasks.h"
+#include "error_handler_task.h"
 #include "flash.h"
 #include "gpio.h"
 #include "mcu.h"
@@ -14,40 +19,21 @@
 // REMOVE
 #include "led.h"
 
-static void vStartup(void);
-
 int main(void) {
-  // Start the task
-  vStartup();
+  flash_wait_states_init(); // Initialise the flash wait states based on the MCU speed
+  rcc_init();               // Reset and clock control: Change the CPU speed
 
-  flash_wait_states_init();
-  rcc_init();
-  gpio_init();
+  gpio_init(); // Initialise the GPIO drivers
 
   led_on();
   led_off();
-  led_toggle();
-  led_toggle();
+
+  ErrorHandler();
+  ErrorHandlerSendMsg(EVT_QUEUE_FULL);
 
   // Start the FreeRTOS Scheduler (Has the HIGHEST priority)
   vTaskStartScheduler();
-}
 
-/**
- * Creates the startup task used for FreeRTOS initialisations on startup
- */
-static void vStartupTask(void *param) {
-  (void)param;
-
-  // vErrorHandlerSendMsg(EVT_SYSTEM_HEALTH_TEMP_EXCEEDED);
-
-  // Delete startup task after creating other tasks
-  vTaskDelete(NULL);
-}
-
-/**
- * Create startup task
- */
-static void vStartup(void) {
-  configASSERT(pdPASS == xTaskCreate(vStartupTask, "Startup Task", STARTUP_TASK_STACK_SIZE, NULL, STARTUP_TASK_PRIORITY, NULL));
+  while (1)
+    ; // Scheduler should never return here
 }
