@@ -10,6 +10,7 @@
 #include "tim.h"
 #include "error.h"
 #include "mcu.h"
+#include <stdint.h>
 
 /**
  * Initialise the general purpose timer TIM2 to trigger analog to
@@ -22,7 +23,11 @@
  * 4. Force an update event to reload prescaler immediately
  * 5. Enable TIM2 counter
  */
-void tim_2_init(void) {
+
+static void tim_2_cfg(void);
+static error_e tim_2_cfg_check(void);
+
+error_e tim_2_init(void) {
   // APB1 Prescaler = 4
   // APB2 Prescaler = 2
 
@@ -31,6 +36,12 @@ void tim_2_init(void) {
 
   // Configure the TIM2 registers
   tim_2_cfg();
+  error_e ret = tim_2_cfg_check();
+  if (ret != ERR_OK) {
+    return ret;
+  }
+
+  return ERR_OK;
 }
 
 static void tim_2_cfg(void) {
@@ -66,7 +77,8 @@ static void tim_2_cfg(void) {
    *
    * Count = 90 MHz / (PSC + 1) = 2000 Hz
    */
-  TIM2->PSC |= (PSC << TIM_PSC_PSC_Pos);
+  TIM2->PSC &= ~(65535U << TIM_PSC_PSC_Pos);
+  TIM2->PSC |= (PSC_VAL << TIM_PSC_PSC_Pos);
 
   /**
    * Set the amount of counts (here, ARR + 1 = 2000)
@@ -74,11 +86,30 @@ static void tim_2_cfg(void) {
    * At frequency of 2000 Hz -> 2000 ticks will be counted.
    * A single period of count will take 1 second.
    */
-  TIM2->ARR |= (TIM2_ARR << TIM_ARR_ARR_Pos);
+  TIM2->ARR &= ~(65535U << TIM_ARR_ARR_Pos);
+  TIM2->ARR |= (ARR_VAL << TIM_ARR_ARR_Pos);
 
   // Reinitialise counter and have the configured settings take effect immediately
   TIM2->EGR |= (1U << TIM_EGR_UG_Pos);
 
   // Enable timer counter
   TIM2->CR1 |= (1U << TIM_CR1_CEN_Pos);
+}
+
+static error_e tim_2_cfg_check(void) {
+  uint32_t tim_2_prescaler;
+  uint32_t tim_2_count;
+
+  tim_2_prescaler = TIM2->PSC >> TIM_PSC_PSC_Pos;
+  tim_2_count = (TIM2->ARR & 65535U) >> TIM_ARR_ARR_Pos;
+
+  if (tim_2_prescaler != PSC_VAL) {
+    return ERR_FAIL_TIM2;
+  }
+
+  if (tim_2_count != ARR_VAL) {
+    return ERR_FAIL_TIM2;
+  }
+
+  return ERR_OK;
 }

@@ -10,9 +10,11 @@
 #ifndef INC_TIM_H
 #define INC_TIM_H
 
-#define PSC (44999U)     // Prescaler value for timer count generation
-#define TIM2_ARR (1999U) // Counter value for timer to count to
+#include "error.h"
 
-void tim_2_init(void);
+#define PSC_VAL (44999U) // Prescaler value for timer count generation
+#define ARR_VAL (1999U)  // Counter value for timer to count to
+
+error_e tim_2_init(void);
 
 #endif // !INC_TIM_H
