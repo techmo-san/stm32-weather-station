@@ -10,8 +10,8 @@
 #ifndef ERROR_HANDLER_TASK_H
 #define ERROR_HANDLER_TASK_H
 
-// Defining queue length for error IDs
-#define QUEUE_LENGTH (10U)
+#include "error.h"
+#include <stdint.h>
 
 // Define blink cycles for the LED in case of FreeRTOS event error
 #define BLINK_CYCLES (10U)
@@ -26,21 +26,17 @@ typedef enum {
   EVT_NUM                  // Total number of error events
 } evt_id_e;
 
-/**
- * Define event queue params
- */
-evt_id_e evt_queue[QUEUE_LENGTH];
+// Defining queue length for error IDs
+#define QUEUE_LENGTH (10U)
+
+// Define the length of event queue
 #define QUEUE_ITEM_SIZE (sizeof(evt_id_e))
-
-// Define an array for error message drops (For e.g., if the queue is full)
-uint8_t error_drop_cnt[QUEUE_LENGTH] = {0};
-
-void ErrorHandler(void);     // Logic for the FreeRTOS task
-void ErrorHandlerTask(void); // Create the FreeRTOS task
 
 /**
  * Wrapper function to send an error message
  */
-void ErrorHandlerTaskSendMsg(evt_id_e *evt);
+error_e ErrorHandlerSendMsg(evt_id_e evt_id);
+void ErrorHandler(void);            // Create the FreeRTOS task
+void ErrorHandlerTask(void *param); // Logic for the FreeRTOS task
 
 #endif // !ERROR_HANDLER_TASK_H

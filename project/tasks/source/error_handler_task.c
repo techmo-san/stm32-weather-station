@@ -15,6 +15,9 @@
 // Create the error queue
 QueueHandle_t xErrorQueue = NULL;
 
+// Define an array for error message drops (For e.g., if the queue is full)
+static uint8_t error_drop_cnt[EVT_NUM] = {0};
+
 /**
  * @brief Blink user LED in case of an error event
  * @param None
@@ -24,16 +27,17 @@ static void ErrorLEDBlink(void) {
   // Blink the user LED for defined cycles
   for (uint8_t i = 0; i < BLINK_CYCLES; i++) {
     led_on();
-    vTaskDelay(500);
+    vTaskDelay(pdMS_TO_TICKS(500));
     led_off();
+    vTaskDelay(pdMS_TO_TICKS(500));
   }
 
   // User LED is persistent ON
   led_on();
 }
 
-error_e ErrorHandlerSendMsg(evt_id_e *evt_id) {
-  if ((*evt_id >= EVT_NUM)) {
+error_e ErrorHandlerSendMsg(evt_id_e evt_id) {
+  if (evt_id >= EVT_NUM) {
     return ERR_FAIL_FREERTOS;
   }
 
@@ -41,15 +45,15 @@ error_e ErrorHandlerSendMsg(evt_id_e *evt_id) {
    * Send event error ID to the back of the queue and 
    * wait for 10 ms for queue space to become available
    */
-  if (xQueueSendToBack(xErrorQueue, evt_id, pdMS_TO_TICKS(10)) != pdPASS) {
-    error_drop_cnt[*evt_id]++;
+  if (xQueueSendToBack(xErrorQueue, &evt_id, pdMS_TO_TICKS(10)) != pdPASS) {
+    error_drop_cnt[evt_id]++;
     return ERR_FAIL_FREERTOS;
   }
 
   return ERR_OK;
 }
 
-void ErrorHandler(void *param) {
+void ErrorHandler(void) {
   xErrorQueue = xQueueCreate(QUEUE_LENGTH, QUEUE_ITEM_SIZE);
 
   // Confirm queue creation
@@ -59,19 +63,26 @@ void ErrorHandler(void *param) {
       ;
   }
 
-  // To-Do
-  // - Receiving error ID and then blink LED
+  // Create the error handler task
+  configASSERT(
+      pdPASS ==
+      xTaskCreate(
+          ErrorHandlerTask, "Error Handler Task", ERROR_HANDLER_TASK_STACK_SIZE, (void *) xErrorQueue, ERROR_HANDLER_TASK_STACK_PRIORITY, NULL));
+}
+
+void ErrorHandlerTask(void *param) {
+  QueueHandle_t xQueue = (QueueHandle_t) param;
+  evt_id_e received_id;
+
   while (1) {
-    switch
+    if (xQueueReceive(xQueue, &received_id, portMAX_DELAY) == pdPASS) {
+      switch (received_id) {
+      case EVT_QUEUE_FULL:
+      case EVT_TEMP_RANGE_EXCEEDED:
+      default:
+        ErrorLEDBlink();
+        break;
+      }
+    }
   }
-
-  vTaskDelete(NULL); // Delete the task that called this function
 }
-
-// Start the FreeRTOS task
-void ErrorHandlerTask(void) {
-  configASSERT(pdPASS ==
-               xTaskCreate(ErrorHandler, "Error Handler Task", ERROR_HANDLER_TASK_STACK_SIZE, NULL, ERROR_HANDLER_TASK_STACK_PRIORITY, NULL));
-}
-
-void ErrorHandlerTaskSendMsg(evt_id_e *evt) {}
