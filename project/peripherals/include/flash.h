@@ -9,8 +9,8 @@
  * @date 7th December, 2026
  */
 
-#ifndef FLASH_H
-#define FLASH_H
+#ifndef INC_FLASH_H
+#define INC_FLASH_H
 
 #include "error.h"
 
@@ -21,4 +21,4 @@
  */
 error_e flash_wait_states_init(void);
 
-#endif // !FLASH_H
+#endif // !INC_FLASH_H

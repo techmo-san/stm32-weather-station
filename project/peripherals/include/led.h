@@ -7,8 +7,8 @@
  * @date 7th December, 2026
  */
 
-#ifndef LED_H
-#define LED_H
+#ifndef INC_LED_H
+#define INC_LED_H
 
 /**
  * @brief Switch the user LED to ON
@@ -31,4 +31,4 @@ void led_off(void);
  */
 void led_toggle(void);
 
-#endif // !LED_H
+#endif // !INC_LED_H

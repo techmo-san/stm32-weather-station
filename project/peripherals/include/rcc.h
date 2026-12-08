@@ -7,8 +7,8 @@
  * @date 7th December, 2026
  */
 
-#ifndef RCC_H
-#define RCC_H
+#ifndef INC_RCC_H
+#define INC_RCC_H
 
 #include "error.h"
 
@@ -24,4 +24,4 @@
  */
 error_e rcc_init(void);
 
-#endif // !RCC_H
+#endif // !INC_RCC_H

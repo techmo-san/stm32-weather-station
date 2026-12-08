@@ -7,8 +7,8 @@
  * @date 7th December, 2026
  */
 
-#ifndef GPIO_H
-#define GPIO_H
+#ifndef INC_GPIO_H
+#define INC_GPIO_H
 
 #include "error.h"
 #include "mcu.h"
@@ -149,4 +149,4 @@ void gpio_pin_reset(gpio_pin_s *pin);
  */
 pin_state_e gpio_pin_read_state(gpio_pin_s *pin);
 
-#endif // !GPIO_H
+#endif // !INC_GPIO_H
