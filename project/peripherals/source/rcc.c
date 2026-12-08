@@ -178,5 +178,7 @@ error_e rcc_init(void) {
     return ret;
   }
 
+  // After configuring clock speed, update the CMSIS core clock speed
+  SystemCoreClockUpdate();
   return ERR_OK;
 }
