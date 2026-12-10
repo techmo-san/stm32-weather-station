@@ -42,7 +42,7 @@ error_e ErrorHandlerSendMsg(evt_id_e evt_id) {
   }
 
   /**
-   * Send event error ID to the back of the queue and 
+   * Send event error ID to the back of the queue and
    * wait for 10 ms for queue space to become available
    */
   if (xQueueSendToBack(xErrorQueue, &evt_id, pdMS_TO_TICKS(10)) != pdPASS) {
@@ -77,8 +77,11 @@ void ErrorHandlerTask(void *param) {
   while (1) {
     if (xQueueReceive(xQueue, &received_id, portMAX_DELAY) == pdPASS) {
       switch (received_id) {
+      case EVT_OK:
+        break; // All good!
       case EVT_QUEUE_FULL:
       case EVT_TEMP_RANGE_EXCEEDED:
+      case EVT_AWD:
       default:
         ErrorLEDBlink();
         break;

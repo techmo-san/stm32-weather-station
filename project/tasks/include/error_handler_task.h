@@ -23,7 +23,8 @@ typedef enum {
   EVT_OK = 0,              // No error event has occurred
   EVT_QUEUE_FULL,          // Event queue is full
   EVT_TEMP_RANGE_EXCEEDED, // CPU die temperature is beyond the defined range
-  EVT_NUM                  // Total number of error events
+  EVT_AWD,                 // Check if value exceeds the range specified inside the ADC_LTR and ADC_HTR registers
+  EVT_NUM,                 // Total number of error events
 } evt_id_e;
 
 // Defining queue length for error IDs
