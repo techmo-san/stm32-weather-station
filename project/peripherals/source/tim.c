@@ -8,9 +8,6 @@
  */
 
 #include "tim.h"
-#include "error.h"
-#include "mcu.h"
-#include <stdint.h>
 
 /**
  * Initialise the general purpose timer TIM2 to trigger analog to
