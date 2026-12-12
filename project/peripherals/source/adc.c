@@ -140,12 +140,8 @@ void adc_init(void) {
 }
 
 void ADC_IRQHandler(void) {
-  // Dummy variable
-  uint32_t temp_val_unused = 0;
-
   if ((ADC1->SR & (1U << ADC_SR_AWD_Pos)) != 0) {
     ErrorHandlerSendMsgFromISR(EVT_AWD);
-    temp_val_unused = ADC1->DR;
   }
 
   // Clear the AWD register flag
