@@ -11,6 +11,7 @@ FREERTOS_DIR := middleware/FreeRTOS
 LINKER_DIR := linker
 LOG_DIR := logs
 PERI_DIR := peripherals
+SENSORS_DIR := sensors
 STARTUP_DIR := startup
 TASKS_DIR := tasks
 
@@ -31,13 +32,15 @@ PERI_SOURCES := $(wildcard $(PERI_DIR)/source/*.c)
 # Add filepath for TASKS_DIR
 TASKS_SOURCES := $(wildcard $(TASKS_DIR)/source/*.c)
 
+# Add filepath for SENSORS_DIR
+SENSORS_SOURCES := $(wildcard $(SENSORS_DIR)/*/source/*.c)
+
 # Add filepath for INTERRUPTS_DIR
 # INTERRUPTS_SOURCES := $(wildcard $(INTERRUPTS_DIR)/source/*.c)
 
 # Add them together as the files have the same '.c' extension
 SOURCES := $(wildcard $(CORE_DIR)/source/*.c)
-SOURCES += $(FREERTOS_SOURCES) $(PERI_SOURCES) $(TASKS_SOURCES)
-# SOURCES += $(FREERTOS_SOURCES) $(PERI_SOURCES) $(TASKS_SOURCES) $(INTERRUPTS_SOURCES)
+SOURCES += $(FREERTOS_SOURCES) $(PERI_SOURCES) $(TASKS_SOURCES) $(SENSORS_SOURCES)
 
 # Add include files
 INCLUDES := -I./$(CMSIS_DIR) \
@@ -48,4 +51,5 @@ INCLUDES := -I./$(CMSIS_DIR) \
 						-I./$(FREERTOS_DIR)/Source/portable/GCC/ARM_CM4F \
 						-I./$(FREERTOS_DIR)/Source/include \
 						-I./$(PERI_DIR)/include \
+						-I./$(SENSORS_DIR)/int_temp/include \
 						-I./$(TASKS_DIR)/include
