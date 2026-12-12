@@ -18,8 +18,8 @@
 #define AVG_SLOPE (0.0025F) // V/°C
 
 // AWD thresholds
-#define INT_THRESH_HIGH (2.0F) // °C
-#define INT_THRESH_LOW (0.0F)  // °C
+#define INT_THRESH_HIGH (10.0F) // °C
+#define INT_THRESH_LOW (5.0F)   // °C
 
 float temp_to_analog(float temp);
 void adc_AWD_TR_update(void);
