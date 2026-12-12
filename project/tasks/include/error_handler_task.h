@@ -20,11 +20,10 @@
  * Enumeration to handle different types of errors from different FreeRTOS tasks
  */
 typedef enum {
-  EVT_OK = 0,              // No error event has occurred
-  EVT_QUEUE_FULL,          // Event queue is full
-  EVT_TEMP_RANGE_EXCEEDED, // CPU die temperature is beyond the defined range
-  EVT_AWD,                 // Check if value exceeds the range specified inside the ADC_LTR and ADC_HTR registers
-  EVT_NUM,                 // Total number of error events
+  EVT_OK = 0,     // No error event has occurred
+  EVT_QUEUE_FULL, // Event queue is full
+  EVT_AWD,        // Check if value exceeds the range specified inside the ADC_LTR and ADC_HTR registers
+  EVT_NUM,        // Total number of error events
 } evt_id_e;
 
 // Defining queue length for error IDs
@@ -37,6 +36,7 @@ typedef enum {
  * Wrapper function to send an error message
  */
 error_e ErrorHandlerSendMsg(evt_id_e evt_id);
+error_e ErrorHandlerSendMsgFromISR(evt_id_e evt_id);
 void ErrorHandler(void);            // Create the FreeRTOS task
 void ErrorHandlerTask(void *param); // Logic for the FreeRTOS task
 
