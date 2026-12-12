@@ -1,5 +1,5 @@
 /**
- * @file gpio.h
+ * @file main.c
  *
  * Application entry point
  *
@@ -8,16 +8,13 @@
  */
 #include <stdint.h>
 
-#include "FreeRTOSConfig.h"
 #include "FreeRTOSTasks.h"
+#include "adc.h"
 #include "error_handler_task.h"
 #include "flash.h"
 #include "gpio.h"
-#include "mcu.h"
 #include "rcc.h"
-
-// REMOVE
-#include "led.h"
+#include "tim.h"
 
 int main(void) {
   flash_wait_states_init(); // Initialise the flash wait states based on the MCU speed
@@ -25,11 +22,10 @@ int main(void) {
 
   gpio_init(); // Initialise the GPIO drivers
 
-  led_on();
-  led_off();
-
   ErrorHandler();
-  ErrorHandlerSendMsg(EVT_QUEUE_FULL);
+
+  tim_2_init(); // Initialise the TIM2 driver
+  adc_init();
 
   // Start the FreeRTOS Scheduler (Has the HIGHEST priority)
   vTaskStartScheduler();
