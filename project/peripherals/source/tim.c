@@ -74,8 +74,7 @@ static void tim_2_cfg(void) {
    *
    * Count = 90 MHz / (PSC + 1) = 2000 Hz
    */
-  TIM2->PSC &= ~(65535U << TIM_PSC_PSC_Pos);
-  TIM2->PSC |= (PSC_VAL << TIM_PSC_PSC_Pos);
+  TIM2->PSC = (PSC_VAL << TIM_PSC_PSC_Pos);
 
   /**
    * Set the amount of counts (here, ARR + 1 = 2000)
@@ -83,8 +82,7 @@ static void tim_2_cfg(void) {
    * At frequency of 2000 Hz -> 2000 ticks will be counted.
    * A single period of count will take 1 second.
    */
-  TIM2->ARR &= ~(65535U << TIM_ARR_ARR_Pos);
-  TIM2->ARR |= (ARR_VAL << TIM_ARR_ARR_Pos);
+  TIM2->ARR = (ARR_VAL << TIM_ARR_ARR_Pos);
 
   // Reinitialise counter and have the configured settings take effect immediately
   TIM2->EGR |= (1U << TIM_EGR_UG_Pos);
