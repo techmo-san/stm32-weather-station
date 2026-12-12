@@ -43,5 +43,6 @@ uint8_t adc_check_conversion_end(void);
 evt_id_e adc_check_awd_event(void);
 
 void adc_init(void);
+void ADC_IRQHandler(void);
 
 #endif // !INC_ADC_H
