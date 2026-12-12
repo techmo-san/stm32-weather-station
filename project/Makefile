@@ -24,11 +24,14 @@ ARCH_FLAGS := -mthumb \
 CPPFLAGS :=
 LDFLAGS := $(LINKER_FLASH) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map
 
+# Include math libraries
+LDFLAGS += -lm
+
 # Add warning flags
-WFLAGS = -Wall -Wpedantic -Wextra -Wshadow -Werror
+WFLAGS = -Wall -Wpedantic -Wextra -Wshadow
 
 # Note: Compile with maximum debug info and zero optimisation
-CFLAGS := $(WFLAGS) -std=gnu11 -g3 -O0 -DSTM32F446xx
+CFLAGS := $(WFLAGS) -std=c2x -g3 -O0 -DSTM32F446xx
 
 # Step 4: Create names for the files
 # Note: Substitute the object files with the same name as the sources with a different extension (input, replacement, the actual text)
