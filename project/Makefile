@@ -28,7 +28,7 @@ LDFLAGS := $(LINKER_FLASH) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map
 LDFLAGS += -lm
 
 # Add warning flags
-WFLAGS = -Wall -Wpedantic -Wextra -Wshadow
+WFLAGS = -Wall -Wpedantic -Wextra -Wshadow -Werror
 
 # Note: Compile with maximum debug info and zero optimisation
 CFLAGS := $(WFLAGS) -std=c2x -g3 -O0 -DSTM32F446xx
